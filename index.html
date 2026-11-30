@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michelle Koh · QA Engineer</title>
+<meta name="description" content="Michelle Koh Mei Xian, QA Engineer in Malaysia. Test planning, execution and bug tracking from requirement review to release.">
+<meta property="og:title" content="Michelle Koh · QA Engineer">
+<meta property="og:description" content="QA Engineer who tests web systems from requirement review to release.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident and fun, but every fact HR needs is visible in seconds
+   IDEA: a live test run. Her career is a suite of passing tests, and the page itself has a bug to catch
+   PICTURE: glowing test-runner window typing out cases to PASS; a little bug crawls the page, click to catch it
+   COLOUR and TYPE: plum-black night, white ink, rose accent with dusk glow; Inter Tight 800/300 + Inter
+   LAYOUT: hero, at-a-glance strip for HR, experience cards, how I test, project, skills, education, contact; floating email button */
+:root{color-scheme:dark;--bg:#14091a;--bg2:#1c1024;--panel:#24162d;--line:#3a2846;--ink:#fff;--soft:#d9cfe2;--dusk:#9c88b5;--rose:#ff8fa3;--rose2:#ff5c7f;--glow:rgba(255,143,163,.35)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,svg{max-width:100%}
+a{color:var(--rose)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(34px,4.8vw,52px);line-height:1.05;margin-bottom:10px;letter-spacing:-.02em}
+.sub{color:var(--dusk);margin:0 0 32px;font-size:17px}
+h3{font-weight:700;font-size:20px;line-height:1.3}
+p{margin:0 0 14px;max-width:68ch}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,8vw,104px) max(5vw,18px);position:relative}
+.band.alt{background:var(--bg2)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* spotlight that follows the mouse */
+#spot{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(500px circle at var(--x,70%) var(--y,20%),rgba(255,143,163,.08),transparent 60%)}
+main,nav,footer{position:relative;z-index:1}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(20,9,26,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,18px);flex-wrap:wrap}
+.logo{font:800 18px "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.mono{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--rose),#b58bd6);color:#14091a;font-size:15px}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{color:var(--soft);text-decoration:none;font-size:15px;padding:10px 11px;border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--panel)}
+/* hero */
+.hero{padding:clamp(44px,7vw,100px) max(5vw,18px) clamp(40px,5vw,64px);position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(255,92,127,.25),transparent 65%);filter:blur(20px);animation:float 12s ease-in-out infinite;pointer-events:none}
+.hero::after{content:"";position:absolute;left:-200px;bottom:-260px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(156,136,181,.28),transparent 65%);filter:blur(20px);animation:float 14s ease-in-out infinite reverse;pointer-events:none}
+@keyframes float{50%{transform:translate(-40px,30px)}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;position:relative;z-index:1}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(36,22,45,.7);font-size:14px;color:var(--soft);margin-bottom:22px}
+.pulse{width:9px;height:9px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 0 rgba(126,226,168,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(126,226,168,0)}100%{box-shadow:0 0 0 0 rgba(126,226,168,0)}}
+.hero h1{font-weight:800;font-size:clamp(48px,7.6vw,92px);line-height:.98;letter-spacing:-.03em}
+.hero h1 .grad{background:linear-gradient(100deg,var(--rose) 0%,#ffc2cf 45%,#b58bd6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font:300 clamp(22px,2.8vw,32px)/1.25 "Inter Tight",sans-serif;color:var(--soft);margin:18px 0 14px}
+.role b{font-weight:700;color:var(--ink)}
+.lead{color:var(--soft);font-size:17px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel);transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--rose)}
+.btn.main{background:linear-gradient(135deg,var(--rose),var(--rose2));border:0;color:#14091a;box-shadow:0 10px 30px -8px var(--glow)}
+.btn.main:hover{box-shadow:0 16px 40px -8px var(--glow)}
+.btn svg{width:18px;height:18px}
+/* runner */
+.runner-box{position:relative;padding:2px;border-radius:18px;background:linear-gradient(135deg,var(--rose),transparent 40%,transparent 60%,#b58bd6);box-shadow:0 40px 80px -30px rgba(255,92,127,.45)}
+.runner{background:#0f0613;border-radius:16px;overflow:hidden;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#1a0e21;border-bottom:1px solid var(--line);color:var(--dusk);font-size:13px}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot:nth-child(1){background:#ff5c7f}.dot:nth-child(2){background:#ffc2cf}.dot:nth-child(3){background:#b58bd6}
+.bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd{padding:14px 18px 2px;color:var(--soft);font-size:13px;min-height:36px}
+.cmd .caret{display:inline-block;width:8px;height:15px;background:var(--rose);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cases{list-style:none;margin:0;padding:6px 18px 6px}
+.cases li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px dashed #2a1b33;align-items:center;opacity:0;transform:translateX(-10px);transition:opacity .35s,transform .35s}
+.cases li.on{opacity:1;transform:none}
+.id{color:var(--dusk);font-size:13px}
+.name{color:var(--ink);font-family:Inter,sans-serif;font-size:15px;line-height:1.35}
+.name small{display:block;color:var(--dusk);font-size:13px}
+.st{font-weight:500;font-size:12px;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.st.pass{color:#14091a;background:var(--rose)}
+.st.run{color:var(--rose);border:1px solid var(--rose);animation:blink 1.2s steps(1) infinite}
+.sum{padding:12px 18px 16px;color:var(--soft);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;opacity:0;transition:opacity .4s}
+.sum.on{opacity:1}
+.sum b{color:#7ee2a8;font-weight:500}
+/* at a glance */
+.glance{padding:0 max(5vw,18px) clamp(48px,6vw,80px)}
+.gl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.gi{background:var(--panel);padding:20px 18px}
+.gi span{display:block;color:var(--dusk);font-size:13px;margin-bottom:4px}
+.gi b{font:700 19px/1.25 "Inter Tight",sans-serif}
+.gi b em{font-style:normal;color:var(--rose)}
+/* experience */
+.jobs{display:grid;gap:18px}
+.job{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);transition:border-color .3s,transform .3s}
+.job:hover{border-color:#5a4068;transform:translateY(-3px)}
+.job.now{border-color:rgba(255,143,163,.5);background:linear-gradient(160deg,rgba(255,143,163,.08),var(--panel) 45%)}
+.head{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:baseline}
+.when{color:var(--dusk);font-size:14px;white-space:nowrap}
+.co{color:var(--soft);margin:2px 0 12px;font-weight:500}
+.ladder{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 18px}
+.rung{padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-size:14px;line-height:1.3}
+.rung small{display:block;color:var(--dusk);font-size:12px}
+.rung.top{border-color:var(--rose);color:var(--ink);box-shadow:0 0 24px -6px var(--glow)}
+.arrow{color:var(--rose);font-weight:700}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--rose);color:#14091a;vertical-align:3px;margin-left:8px;white-space:nowrap}
+ul.pts{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;color:var(--soft)}
+ul.pts li{position:relative;padding-left:26px}
+ul.pts li::before{content:"";position:absolute;left:0;top:5px;width:15px;height:15px;border-radius:4px;background:rgba(255,143,163,.15);border:1px solid var(--rose)}
+ul.pts li::after{content:"";position:absolute;left:5px;top:7px;width:4px;height:8px;border:solid var(--rose);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.small{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.small ul.pts{grid-template-columns:minmax(0,1fr)}
+/* how I test */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 16px;position:relative;transition:transform .3s,border-color .3s}
+.stage:hover{transform:translateY(-4px);border-color:var(--rose)}
+.stage svg{width:30px;height:30px;color:var(--rose);margin-bottom:10px}
+.stage b{display:block;font:700 18px "Inter Tight",sans-serif;margin-bottom:4px}
+.stage span{color:var(--dusk);font-size:14px;line-height:1.45;display:block}
+.envs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--soft);margin-top:24px}
+.chip{font-size:14px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+/* project */
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center}
+.proj p{color:var(--soft)}
+.phone{justify-self:center;width:min(260px,100%);background:#0f0613;border:1px solid var(--line);border-radius:28px;padding:16px 14px;box-shadow:0 30px 60px -25px rgba(181,139,214,.45)}
+.phone .top{display:flex;justify-content:space-between;color:var(--dusk);font-size:12px;margin-bottom:12px}
+.trip{font:700 17px "Inter Tight",sans-serif;margin-bottom:10px}
+.day{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
+.day i{font-style:normal;color:var(--rose);font-weight:600;white-space:nowrap}
+.day span{background:var(--bg2);border-radius:10px;padding:9px 10px;color:var(--soft)}
+.day span.rec{border:1px solid var(--rose)}
+.note{color:var(--dusk);font-size:13px;text-align:center;margin-top:10px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sk h3{margin-bottom:14px;font-size:18px}
+.chips .chip.hot{border-color:var(--rose);color:var(--ink)}
+/* education */
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ed{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.ed p{color:var(--soft);margin:8px 0 0}
+/* contact */
+.contact{text-align:center;overflow:hidden}
+.contact::before{content:"";position:absolute;left:50%;top:50%;width:800px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,92,127,.18),transparent);pointer-events:none}
+.contact .wrap{position:relative}
+.contact h2{font-size:clamp(40px,7vw,76px)}
+.contact p{margin:0 auto 28px;color:var(--soft);font-size:18px}
+.contact .cta{justify-content:center}
+.addr{margin-top:20px;color:var(--dusk);font-size:15px}
+.copy{background:none;border:0;color:var(--rose);font:inherit;cursor:pointer;padding:8px;min-height:44px;text-decoration:underline}
+footer{padding:26px max(5vw,18px);color:var(--dusk);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+footer b{color:var(--soft);font-weight:500}
+/* the bug */
+#bug{position:fixed;z-index:20;width:44px;height:44px;border:0;padding:6px;background:none;cursor:pointer;left:-60px;top:60%;transition:left 9s linear,top 9s linear}
+#bug svg{width:100%;height:100%;animation:wig .25s infinite alternate}
+@keyframes wig{to{transform:rotate(8deg)}}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:30;background:var(--ink);color:#14091a;font-weight:600;padding:12px 20px;border-radius:999px;transition:all .35s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* floating email on phones */
+.fab{display:none}
+@media(max-width:1000px){.gl{grid-template-columns:repeat(3,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.hero .wrap,.proj,.edu,.small{grid-template-columns:minmax(0,1fr)}ul.pts{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 8px;font-size:14px}}
+@media(max-width:600px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}.gi:last-child{grid-column:1/-1}.flow{grid-template-columns:minmax(0,1fr)}.cases li{grid-template-columns:44px minmax(0,1fr) auto}nav .wrap{gap:6px}.links{width:100%;justify-content:space-between;flex-wrap:wrap;gap:0}.links a{padding:8px 6px;font-size:13.5px}.fab{display:inline-flex;position:fixed;right:16px;bottom:16px;z-index:15}.hero h1{font-size:clamp(44px,13vw,60px)}.lead{font-size:16px}.cta .btn{flex:1 1 auto;justify-content:center}.runner{font-size:13px}.gi{padding:16px 14px}.gi b{font-size:17px}.ladder .arrow{transform:rotate(90deg)}.ladder{flex-direction:column;align-items:flex-start}.contact .cta .btn{width:100%}.phone{width:100%}}
+#bug{width:40px;height:40px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.cases li,.sum{opacity:1;transform:none;transition:none}.hero::before,.hero::after,.pulse,.cmd .caret,.st.run,#bug svg{animation:none}#bug{display:none}}
+</style>
+</head>
+<body>
+<div id="spot"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mono">MK</span>Michelle Koh</a>
+    <div class="links">
+      <a href="#experience">Experience</a>
+      <a href="#how">How I test</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="status"><span class="pulse"></span>Open to QA opportunities · Malaysia</div>
+      <h1>Michelle <span class="grad">Koh</span></h1>
+      <p class="role"><b>QA Engineer</b> who catches bugs before your users do.</p>
+      <p class="lead">I test software from requirement review all the way to release, across QAT, UAT, pre-production and production. Promoted to QA Engineer within a year of joining.</p>
+      <div class="cta">
+        <a class="btn main" href="#contact">Hire me
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="https://www.linkedin.com/in/michelle-koh-1615b4305/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="runner-box">
+      <div class="runner" aria-label="My career shown as a test run">
+        <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>michelle-koh · career.spec</span></div>
+        <div class="cmd" id="cmd"><span id="typed"></span><span class="caret"></span></div>
+        <ul class="cases" id="cases">
+          <li><span class="id">TC-01</span><span class="name">BSc (Hons) Computer Science<small>UTAR · 2022–2025</small></span><span class="st pass">PASS</span></li>
+          <li><span class="id">TC-02</span><span class="name">IT Support Intern<small>Wincom IT Solutions · 2024–2025</small></span><span class="st pass">PASS</span></li>
+          <li><span class="id">TC-03</span><span class="name">Associate QA Engineer<small>SnSoft · Nov 2025</small></span><span class="st pass">PASS</span></li>
+          <li><span class="id">TC-04</span><span class="name">Promoted to QA Engineer<small>SnSoft · Oct 2026</small></span><span class="st pass">PASS</span></li>
+          <li><span class="id">TC-05</span><span class="name">Join your team<small>Waiting for your message…</small></span><span class="st run">RUNNING</span></li>
+        </ul>
+        <div class="sum" id="sum"><span><b>4 passed</b> · 1 running · 0 failed</span><span>Bugs left open: 0</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="glance" aria-label="At a glance">
+  <div class="wrap gl reveal">
+    <div class="gi"><span>Current role</span><b>QA Engineer <em>@ SnSoft</em></b></div>
+    <div class="gi"><span>QA experience</span><b>1 year · <em>promoted</em></b></div>
+    <div class="gi"><span>Education</span><b>BSc (Hons) CS, UTAR</b></div>
+    <div class="gi"><span>Languages</span><b>English, Chinese, Malay</b></div>
+    <div class="gi"><span>Location</span><b>Malaysia</b></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2 class="reveal">Experience</h2>
+    <p class="sub reveal">From IT support to QA Engineer in two years.</p>
+    <div class="jobs">
+      <article class="job now reveal">
+        <div class="head"><h3>QA Engineer <span class="badge">Promoted</span></h3><span class="when">Nov 2025 – Present</span></div>
+        <p class="co">SnSoft Sdn Bhd</p>
+        <div class="ladder">
+          <div class="rung">Associate QA Engineer<small>Nov 2025 – Oct 2026</small></div>
+          <span class="arrow">→</span>
+          <div class="rung top">QA Engineer<small>Oct 2026 – Present</small></div>
+        </div>
+        <ul class="pts">
+          <li>Write and execute test plans and test cases from project requirements</li>
+          <li>Test across QAT, UAT, Pre-Production and Production</li>
+          <li>Find and report bugs, and follow up with developers until they're fixed</li>
+          <li>Own the full testing flow, from requirement review to release</li>
+          <li>Run sprint and regression testing in Agile projects</li>
+          <li>Work closely with developers and product so features meet quality standards</li>
+          <li>Test on multiple projects at once and keep releases smooth</li>
+        </ul>
+      </article>
+      <div class="small">
+        <article class="job reveal">
+          <div class="head"><h3>IT Support Intern</h3><span class="when">Oct 2024 – Jan 2025</span></div>
+          <p class="co">Wincom IT Solutions Sdn Bhd</p>
+          <ul class="pts">
+            <li>First-level support: customer calls, system questions and ERP troubleshooting</li>
+            <li>Wrote user guides and short tutorial videos for new clients</li>
+          </ul>
+        </article>
+        <article class="job reveal">
+          <div class="head"><h3>Customer Service Assistant</h3><span class="when">May 2024 – Jun 2024</span></div>
+          <p class="co">Mattel (event staff)</p>
+          <ul class="pts">
+            <li>Kept inventory records during a toy sales event</li>
+            <li>Handled customer questions and vouchers with friendly, clear service</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <h2 class="reveal">How I test</h2>
+    <p class="sub reveal">The same careful flow on every release.</p>
+    <div class="flow">
+      <div class="stage reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><b>Review</b><span>Read the requirements and ask questions early</span></div>
+      <div class="stage reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Plan</b><span>Write the test plan and test cases</span></div>
+      <div class="stage reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4l12 8-12 8z"/></svg><b>Execute</b><span>Run tests in every environment, sprint by sprint</span></div>
+      <div class="stage reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="14" rx="5" ry="6"/><path d="M12 8V20M7 11H3M21 11h-4M7 17H4M20 17h-3M9 5l1.5 2.5M15 5l-1.5 2.5"/></svg><b>Report</b><span>Log clear bugs and follow up until fixed</span></div>
+      <div class="stage reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg><b>Release</b><span>Regression test, then sign off</span></div>
+    </div>
+    <div class="envs reveal">Environments:
+      <span class="chip">QAT</span><span class="chip">UAT</span><span class="chip">Pre-Production</span><span class="chip">Production</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2 class="reveal">Project</h2>
+    <p class="sub reveal">My final year project at UTAR.</p>
+    <div class="proj reveal">
+      <div>
+        <h3>Intelligent Travel Planning and Recommendation Platform</h3>
+        <p class="co" style="margin-top:6px">Individual project</p>
+        <p>A personalised travel planner that uses hybrid recommendation techniques to suggest places based on each user's preferences. It builds smart itineraries and helps users manage their trips.</p>
+        <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
+      </div>
+      <div>
+        <div class="phone" aria-label="Illustration of a generated itinerary">
+          <div class="top"><span>9:41</span><span>My trips</span></div>
+          <div class="trip">3 days in Penang</div>
+          <div class="day"><i>Day 1</i><span>George Town street art walk</span></div>
+          <div class="day"><i>Day 2</i><span class="rec">Penang Hill · picked for you</span></div>
+          <div class="day"><i>Day 3</i><span>Batu Ferringhi sunset</span></div>
+        </div>
+        <p class="note">Illustration of the idea, not a real screenshot</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <h2 class="reveal">Skills</h2>
+    <p class="sub reveal">What I bring to a QA team.</p>
+    <div class="skills">
+      <div class="sk reveal"><h3>Testing</h3><div class="chips"><span class="chip hot">Test planning</span><span class="chip hot">Test case design</span><span class="chip hot">Bug reporting</span><span class="chip hot">Regression testing</span><span class="chip">Sprint testing</span><span class="chip">UAT</span><span class="chip">Agile</span></div></div>
+      <div class="sk reveal"><h3>Programming</h3><div class="chips"><span class="chip hot">SQL</span><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">HTML / CSS</span></div></div>
+      <div class="sk reveal"><h3>Tools</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">Visual Studio</span><span class="chip">Android Studio</span><span class="chip">Figma</span><span class="chip">Microsoft Access</span><span class="chip">Microsoft Office</span></div></div>
+      <div class="sk reveal"><h3>Soft skills</h3><div class="chips"><span class="chip">Detail-oriented</span><span class="chip">Proactive</span><span class="chip">Well organized</span><span class="chip">Clear communication</span><span class="chip">Teamwork</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="education">
+  <div class="wrap">
+    <h2 class="reveal">Education</h2>
+    <p class="sub reveal">Universiti Tunku Abdul Rahman (UTAR)</p>
+    <div class="edu">
+      <div class="ed reveal">
+        <div class="head"><h3>Bachelor of Computer Science (Honours)</h3><span class="when">2022 – 2025</span></div>
+        <p>Software engineering, databases, system design, mobile applications, cybersecurity and digital media.</p>
+      </div>
+      <div class="ed reveal">
+        <div class="head"><h3>Foundation in Arts</h3><span class="when">2021 – 2022</span></div>
+        <p>Management and Accountancy. Economics, accounting, management and business mathematics. MUET Band 4.0.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt contact" id="contact">
+  <div class="wrap reveal">
+    <h2>Let's build quality together.</h2>
+    <p>I'm open to QA roles where I can keep growing. Email is the quickest way to reach me.</p>
+    <div class="cta">
+      <a class="btn main" href="mailto:mkoh517@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/michelle-koh-1615b4305/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+    <p class="addr">mkoh517@gmail.com <button class="copy" id="copy" type="button">Copy</button></p>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr">2026</span> Michelle Koh Mei Xian · <b>Spotted the bug crawling around? Click it.</b></footer>
+
+<a class="btn main fab" href="#contact">Hire me</a>
+
+<button id="bug" type="button" aria-label="A bug. Click to catch it">
+  <svg viewBox="0 0 40 40"><g stroke="#ff8fa3" stroke-width="2" stroke-linecap="round"><path d="M12 16l-6-3M12 22H5M12 28l-6 3M28 16l6-3M28 22h7M28 28l6 3M16 9l-3-4M24 9l3-4"/></g><ellipse cx="20" cy="23" rx="9" ry="11" fill="#ff5c7f"/><circle cx="20" cy="11" r="5" fill="#2a1b33" stroke="#ff8fa3" stroke-width="1.5"/><path d="M20 13v20" stroke="#14091a" stroke-width="1.5"/><circle cx="16" cy="20" r="2" fill="#14091a"/><circle cx="24" cy="26" r="2" fill="#14091a"/><circle cx="17" cy="29" r="1.5" fill="#14091a"/></svg>
+</button>
+<div id="toast" role="status"></div>
+
+<script>
+{
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+
+  // typing command then test cases
+  const cmdText = '$ npm test career.spec';
+  const typed = $('#typed');
+  const cases = [...document.querySelectorAll('#cases li')];
+  const showCases = () => { cases.forEach((li, i) => setTimeout(() => li.classList.add('on'), i * 420)); setTimeout(() => $('#sum').classList.add('on'), cases.length * 420 + 100); };
+  if (reduce) { typed.textContent = cmdText; cases.forEach(li => li.classList.add('on')); $('#sum').classList.add('on'); }
+  else { let i = 0; const t = setInterval(() => { typed.textContent = cmdText.slice(0, ++i); if (i >= cmdText.length) { clearInterval(t); setTimeout(showCases, 300); } }, 55); }
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+
+  // spotlight
+  if (!reduce) addEventListener('pointermove', e => { const s = $('#spot').style; s.setProperty('--x', e.clientX + 'px'); s.setProperty('--y', e.clientY + 'px'); });
+
+  // toast
+  let tt;
+  const toast = msg => { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2600); };
+
+  // the bug
+  const bug = $('#bug');
+  let caught = 0;
+  const wander = () => { bug.style.left = (Math.random() * (innerWidth - 60)) + 'px'; bug.style.top = (80 + Math.random() * (innerHeight - 160)) + 'px'; };
+  if (!reduce) { setTimeout(wander, 2500); setInterval(wander, 9000); }
+  bug.addEventListener('click', () => {
+    caught++;
+    toast(caught === 1 ? 'Bug caught! Reported and closed. That\'s what I do.' : 'Caught ' + caught + ' bugs. You\'d make a good tester too.');
+    bug.style.transition = 'none'; bug.style.left = '-60px';
+    setTimeout(() => { bug.style.transition = ''; wander(); }, 4000);
+  });
+
+  // copy email
+  $('#copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('mkoh517@gmail.com'); toast('Email copied'); }
+    catch (e) { toast('Copy didn\'t work. Email: mkoh517@gmail.com'); }
+  });
+
+  $('#yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
