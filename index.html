@@ -3,185 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Michelle Koh · QA Engineer</title>
-<meta name="description" content="Michelle Koh Mei Xian, QA Engineer in Malaysia. Test planning, execution and bug tracking from requirement review to release.">
+<title>Michelle Koh · QA Engineer &amp; aspiring Business Analyst</title>
+<meta name="description" content="Michelle Koh Mei Xian, QA Engineer in Malaysia working where business requirements meet delivery. Growing toward Business Analyst, Product Owner and Project Manager roles.">
 <meta property="og:title" content="Michelle Koh · QA Engineer">
-<meta property="og:description" content="QA Engineer who tests web systems from requirement review to release.">
+<meta property="og:description" content="I work where business requirements meet delivery.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: confident and fun, but every fact HR needs is visible in seconds
-   IDEA: a live test run. Her career is a suite of passing tests, and the page itself has a bug to catch
-   PICTURE: glowing test-runner window typing out cases to PASS; a little bug crawls the page, click to catch it
-   COLOUR and TYPE: plum-black night, white ink, rose accent with dusk glow; Inter Tight 800/300 + Inter
-   LAYOUT: hero, at-a-glance strip for HR, experience cards, how I test, project, skills, education, contact; floating email button */
-:root{color-scheme:dark;--bg:#14091a;--bg2:#1c1024;--panel:#24162d;--line:#3a2846;--ink:#fff;--soft:#d9cfe2;--dusk:#9c88b5;--rose:#ff8fa3;--rose2:#ff5c7f;--glow:rgba(255,143,163,.35)}
+/* VOICE: modern, sharp, business-ready; tech feel without QA gimmicks
+   IDEA: a live delivery control room. Requirements flow through a pipeline to release
+   PICTURE: glowing dashboard: animated pipeline, sprint ring, burndown, backlog
+   COLOUR and TYPE: near-black navy, electric blue + cyan glow, glass panels; Plus Jakarta Sans + JetBrains Mono labels
+   LAYOUT: hero + dashboard, glance, strengths, how I work, experience timeline, project, skills, education, contact */
+:root{color-scheme:dark;--bg:#060a14;--bg2:#0a1020;--panel:rgba(255,255,255,.035);--line:rgba(148,163,184,.16);--line2:rgba(148,163,184,.28);--ink:#eef2fa;--body:#a8b3c7;--mute:#75829a;--blue:#3b82f6;--cyan:#22d3ee;--ok:#34d399;--wip:#fbbf24}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 html,body{max-width:100%;overflow-x:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-img,svg{max-width:100%}
-a{color:var(--rose)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:8px}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;text-wrap:balance}
-h2{font-weight:800;font-size:clamp(34px,4.8vw,52px);line-height:1.05;margin-bottom:10px;letter-spacing:-.02em}
-.sub{color:var(--dusk);margin:0 0 32px;font-size:17px}
-h3{font-weight:700;font-size:20px;line-height:1.3}
-p{margin:0 0 14px;max-width:68ch}
-.wrap{max-width:1180px;margin:0 auto}
-.band{padding:clamp(56px,8vw,104px) max(5vw,18px);position:relative}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+svg{max-width:100%}
+a{color:var(--cyan)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:10px}
+h1,h2,h3{margin:0;text-wrap:balance;color:var(--ink)}
+h2{font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.02em;margin-bottom:10px}
+h3{font-weight:700;font-size:19px;line-height:1.3}
+p{margin:0 0 14px;max-width:68ch;color:var(--body)}
+.sub{color:var(--mute);margin:0 0 36px;font-size:17px}
+.wrap{max-width:1160px;margin:0 auto}
+.band{position:relative;padding:clamp(56px,8vw,104px) max(5vw,18px)}
 .band.alt{background:var(--bg2)}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.band.alt::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(59,130,246,.5),transparent)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-/* spotlight that follows the mouse */
-#spot{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(500px circle at var(--x,70%) var(--y,20%),rgba(255,143,163,.08),transparent 60%)}
-main,nav,footer{position:relative;z-index:1}
+.grad{background:linear-gradient(100deg,#60a5fa,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* glass card with pointer glow */
+.glass{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.12),transparent 60%)}
+.glass:hover::after{opacity:1}
+.glass:hover{border-color:rgba(34,211,238,.35)}
 /* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(20,9,26,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:10;background:rgba(6,10,20,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,18px);flex-wrap:wrap}
-.logo{font:800 18px "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
-.mono{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--rose),#b58bd6);color:#14091a;font-size:15px}
+.logo{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.mono{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#04101f;font-size:14px;box-shadow:0 0 22px -4px rgba(34,211,238,.6)}
 .links{display:flex;gap:2px;flex-wrap:wrap}
-.links a{color:var(--soft);text-decoration:none;font-size:15px;padding:10px 11px;border-radius:8px}
-.links a:hover{color:var(--ink);background:var(--panel)}
+.links a{color:var(--body);text-decoration:none;font-size:15px;font-weight:500;padding:10px 11px;border-radius:8px}
+.links a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
 /* hero */
-.hero{padding:clamp(44px,7vw,100px) max(5vw,18px) clamp(40px,5vw,64px);position:relative;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(255,92,127,.25),transparent 65%);filter:blur(20px);animation:float 12s ease-in-out infinite;pointer-events:none}
-.hero::after{content:"";position:absolute;left:-200px;bottom:-260px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(156,136,181,.28),transparent 65%);filter:blur(20px);animation:float 14s ease-in-out infinite reverse;pointer-events:none}
-@keyframes float{50%{transform:translate(-40px,30px)}}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;position:relative;z-index:1}
-.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(36,22,45,.7);font-size:14px;color:var(--soft);margin-bottom:22px}
-.pulse{width:9px;height:9px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 0 rgba(126,226,168,.7);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(126,226,168,0)}100%{box-shadow:0 0 0 0 rgba(126,226,168,0)}}
-.hero h1{font-weight:800;font-size:clamp(48px,7.6vw,92px);line-height:.98;letter-spacing:-.03em}
-.hero h1 .grad{background:linear-gradient(100deg,var(--rose) 0%,#ffc2cf 45%,#b58bd6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font:300 clamp(22px,2.8vw,32px)/1.25 "Inter Tight",sans-serif;color:var(--soft);margin:18px 0 14px}
-.role b{font-weight:700;color:var(--ink)}
-.lead{color:var(--soft);font-size:17px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel);transition:transform .2s,box-shadow .2s,border-color .2s}
-.btn:hover{transform:translateY(-2px);border-color:var(--rose)}
-.btn.main{background:linear-gradient(135deg,var(--rose),var(--rose2));border:0;color:#14091a;box-shadow:0 10px 30px -8px var(--glow)}
-.btn.main:hover{box-shadow:0 16px 40px -8px var(--glow)}
-.btn svg{width:18px;height:18px}
-/* runner */
-.runner-box{position:relative;padding:2px;border-radius:18px;background:linear-gradient(135deg,var(--rose),transparent 40%,transparent 60%,#b58bd6);box-shadow:0 40px 80px -30px rgba(255,92,127,.45)}
-.runner{background:#0f0613;border-radius:16px;overflow:hidden;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}
-.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#1a0e21;border-bottom:1px solid var(--line);color:var(--dusk);font-size:13px}
-.dot{width:11px;height:11px;border-radius:50%}
-.dot:nth-child(1){background:#ff5c7f}.dot:nth-child(2){background:#ffc2cf}.dot:nth-child(3){background:#b58bd6}
-.bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cmd{padding:14px 18px 2px;color:var(--soft);font-size:13px;min-height:36px}
-.cmd .caret{display:inline-block;width:8px;height:15px;background:var(--rose);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:clamp(48px,7vw,100px) max(5vw,18px) clamp(56px,7vw,96px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 30%,transparent 80%)}
+.glow1,.glow2{position:absolute;z-index:-1;border-radius:50%;filter:blur(30px);pointer-events:none}
+.glow1{width:620px;height:620px;right:-140px;top:-180px;background:radial-gradient(circle,rgba(59,130,246,.35),transparent 65%);animation:drift 14s ease-in-out infinite}
+.glow2{width:460px;height:460px;left:-220px;bottom:-120px;background:radial-gradient(circle,rgba(34,211,238,.16),transparent 62%);animation:drift 16s ease-in-out infinite reverse}
+@keyframes drift{50%{transform:translate(-40px,30px)}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,5vw,60px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.04);font-size:14px;font-weight:500;color:var(--body);margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero h1{font-weight:800;font-size:clamp(44px,6.2vw,76px);line-height:1.02;letter-spacing:-.03em}
+.role{font-size:clamp(19px,2.2vw,24px);font-weight:600;color:var(--ink);margin:20px 0 12px;min-height:1.4em}
+.role .typed{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--cyan)}
+.caret{display:inline-block;width:2px;height:1em;background:var(--cyan);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.cases{list-style:none;margin:0;padding:6px 18px 6px}
-.cases li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px dashed #2a1b33;align-items:center;opacity:0;transform:translateX(-10px);transition:opacity .35s,transform .35s}
-.cases li.on{opacity:1;transform:none}
-.id{color:var(--dusk);font-size:13px}
-.name{color:var(--ink);font-family:Inter,sans-serif;font-size:15px;line-height:1.35}
-.name small{display:block;color:var(--dusk);font-size:13px}
-.st{font-weight:500;font-size:12px;padding:3px 9px;border-radius:6px;white-space:nowrap}
-.st.pass{color:#14091a;background:var(--rose)}
-.st.run{color:var(--rose);border:1px solid var(--rose);animation:blink 1.2s steps(1) infinite}
-.sum{padding:12px 18px 16px;color:var(--soft);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;opacity:0;transition:opacity .4s}
-.sum.on{opacity:1}
-.sum b{color:#7ee2a8;font-weight:500}
-/* at a glance */
-.glance{padding:0 max(5vw,18px) clamp(48px,6vw,80px)}
-.gl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.gi{background:var(--panel);padding:20px 18px}
-.gi span{display:block;color:var(--dusk);font-size:13px;margin-bottom:4px}
-.gi b{font:700 19px/1.25 "Inter Tight",sans-serif}
-.gi b em{font-style:normal;color:var(--rose)}
-/* experience */
-.jobs{display:grid;gap:18px}
-.job{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);transition:border-color .3s,transform .3s}
-.job:hover{border-color:#5a4068;transform:translateY(-3px)}
-.job.now{border-color:rgba(255,143,163,.5);background:linear-gradient(160deg,rgba(255,143,163,.08),var(--panel) 45%)}
-.head{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:baseline}
-.when{color:var(--dusk);font-size:14px;white-space:nowrap}
-.co{color:var(--soft);margin:2px 0 12px;font-weight:500}
-.ladder{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 18px}
-.rung{padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-size:14px;line-height:1.3}
-.rung small{display:block;color:var(--dusk);font-size:12px}
-.rung.top{border-color:var(--rose);color:var(--ink);box-shadow:0 0 24px -6px var(--glow)}
-.arrow{color:var(--rose);font-weight:700}
-.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--rose);color:#14091a;vertical-align:3px;margin-left:8px;white-space:nowrap}
-ul.pts{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;color:var(--soft)}
-ul.pts li{position:relative;padding-left:26px}
-ul.pts li::before{content:"";position:absolute;left:0;top:5px;width:15px;height:15px;border-radius:4px;background:rgba(255,143,163,.15);border:1px solid var(--rose)}
-ul.pts li::after{content:"";position:absolute;left:5px;top:7px;width:4px;height:8px;border:solid var(--rose);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.small{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.small ul.pts{grid-template-columns:minmax(0,1fr)}
-/* how I test */
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
-.stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 16px;position:relative;transition:transform .3s,border-color .3s}
-.stage:hover{transform:translateY(-4px);border-color:var(--rose)}
-.stage svg{width:30px;height:30px;color:var(--rose);margin-bottom:10px}
-.stage b{display:block;font:700 18px "Inter Tight",sans-serif;margin-bottom:4px}
-.stage span{color:var(--dusk);font-size:14px;line-height:1.45;display:block}
-.envs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--soft);margin-top:24px}
-.chip{font-size:14px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--bg2);white-space:nowrap}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-/* project */
-.proj{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center}
-.proj p{color:var(--soft)}
-.phone{justify-self:center;width:min(260px,100%);background:#0f0613;border:1px solid var(--line);border-radius:28px;padding:16px 14px;box-shadow:0 30px 60px -25px rgba(181,139,214,.45)}
-.phone .top{display:flex;justify-content:space-between;color:var(--dusk);font-size:12px;margin-bottom:12px}
-.trip{font:700 17px "Inter Tight",sans-serif;margin-bottom:10px}
-.day{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
-.day i{font-style:normal;color:var(--rose);font-weight:600;white-space:nowrap}
-.day span{background:var(--bg2);border-radius:10px;padding:9px 10px;color:var(--soft)}
-.day span.rec{border:1px solid var(--rose)}
-.note{color:var(--dusk);font-size:13px;text-align:center;margin-top:10px}
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.sk{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
-.sk h3{margin-bottom:14px;font-size:18px}
-.chips .chip.hot{border-color:var(--rose);color:var(--ink)}
-/* education */
-.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.ed{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
-.ed p{color:var(--soft);margin:8px 0 0}
-/* contact */
-.contact{text-align:center;overflow:hidden}
-.contact::before{content:"";position:absolute;left:50%;top:50%;width:800px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,92,127,.18),transparent);pointer-events:none}
-.contact .wrap{position:relative}
-.contact h2{font-size:clamp(40px,7vw,76px)}
-.contact p{margin:0 auto 28px;color:var(--soft);font-size:18px}
-.contact .cta{justify-content:center}
-.addr{margin-top:20px;color:var(--dusk);font-size:15px}
-.copy{background:none;border:0;color:var(--rose);font:inherit;cursor:pointer;padding:8px;min-height:44px;text-decoration:underline}
-footer{padding:26px max(5vw,18px);color:var(--dusk);font-size:14px;text-align:center;border-top:1px solid var(--line)}
-footer b{color:var(--soft);font-weight:500}
-/* the bug */
-#bug{position:fixed;z-index:20;width:44px;height:44px;border:0;padding:6px;background:none;cursor:pointer;left:-60px;top:60%;transition:left 9s linear,top 9s linear}
+.lead{font-size:17px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line2);color:var(--ink);background:rgba(255,255,255,.04);transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.btn.main{background:linear-gradient(135deg,var(--blue),#06b6d4);border:0;color:#fff;box-shadow:0 12px 30px -10px rgba(59,130,246,.8)}
+.btn.main:hover{box-shadow:0 16px 40px -10px rgba(34,211,238,.8)}
+.btn svg{width:18px;height:18px}
+/* profile card */
+.pcard-wrap{position:relative;padding:1.5px;border-radius:22px;background:linear-gradient(140deg,rgba(34,211,238,.8),rgba(59,130,246,.12) 35%,rgba(59,130,246,.12) 65%,rgba(59,130,246,.8));box-shadow:0 40px 90px -40px rgba(34,211,238,.6);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.pcard{position:relative;background:rgba(9,14,28,.94);border-radius:21px;padding:22px;overflow:hidden}
+.pcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--mx,80%) var(--my,0%),rgba(34,211,238,.12),transparent 60%)}
+.pc-top{display:flex;justify-content:space-between;align-items:center;font:12px "JetBrains Mono",monospace;color:var(--mute);margin-bottom:18px}
+.pc-top b{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ok)}
+.pc-id{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.avatar{flex:none;width:74px;height:74px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,var(--cyan),var(--blue),var(--cyan));animation:spin 6s linear infinite;box-shadow:0 0 26px -4px rgba(34,211,238,.7)}
+.avatar span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#0b1325;font-weight:800;font-size:24px;color:var(--ink);animation:spin 6s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pc-id h3{font-size:20px}
+.pc-id p{margin:2px 0 0;color:var(--ink);font-weight:600;font-size:15px}
+.pc-id small{color:var(--mute);font-size:13px}
+.pc-art{margin:-4px -4px 14px;border-radius:14px;background:linear-gradient(180deg,rgba(59,130,246,.08),rgba(34,211,238,.02));border:1px solid var(--line)}
+.pc-art svg{display:block;width:100%;height:auto}
+.fl1{animation:bob 5s ease-in-out infinite}.fl2{animation:bob 5s ease-in-out .8s infinite}.fl3{animation:bob 5s ease-in-out 1.6s infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.flow-line{animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.bugw{transform-origin:268px 72px;animation:wig2 .3s infinite alternate}
+@keyframes wig2{to{transform:rotate(9deg)}}
+.spark circle{animation:twinkle 2.4s ease-in-out infinite}.spark circle:nth-child(2){animation-delay:.8s}.spark circle:nth-child(3){animation-delay:1.6s}
+@keyframes twinkle{50%{opacity:.2}}
+.pc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.pc-stats div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:12px}
+.pc-stats b{display:block;font-size:20px;font-weight:800;line-height:1.2}
+.pc-stats span{display:block;font-size:12.5px;color:var(--mute);line-height:1.35;margin-top:2px}
+.pc-run{border:1px solid var(--line);border-radius:14px;padding:4px 14px 6px;margin-bottom:14px;background:rgba(255,255,255,.02)}
+.pc-runh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:11px "JetBrains Mono",monospace;color:var(--mute);padding:8px 0;border-bottom:1px solid var(--line)}
+.pc-runh span:last-child{color:var(--ok)}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.pr:last-child{border-bottom:0}
+.pr b{font-size:14px;line-height:1.35;font-weight:600}
+.pr small{display:block;font:11px "JetBrains Mono",monospace;color:var(--mute);font-weight:400;margin-top:2px}
+.pr.now{margin:0 -8px;padding:7px 8px;border-radius:10px;background:rgba(34,211,238,.06)}
+.st{flex:none;display:inline-flex;align-items:center;gap:6px;font:500 11px "JetBrains Mono",monospace;font-style:normal;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.st.pass{color:#04101f;background:var(--ok)}
+.st.pass::before{content:"";width:7px;height:4px;border:solid #04101f;border-width:0 0 2px 2px;transform:rotate(-45deg) translateY(-1px)}
+.st.prog{color:var(--cyan);border:1px solid rgba(34,211,238,.6);background:rgba(34,211,238,.1);box-shadow:0 0 14px -4px rgba(34,211,238,.8)}
+.st.prog::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid rgba(34,211,238,.25);border-top-color:var(--cyan);animation:spin .9s linear infinite}
+.st.wait{color:var(--mute);border:1px dashed var(--mute)}
+.st.wait::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mute);animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.25;transform:scale(.6)}}
+/* bug easter egg */
+#bug{position:fixed;z-index:20;width:42px;height:42px;border:0;padding:5px;background:none;cursor:pointer;left:-60px;top:60%;transition:left 9s linear,top 9s linear;filter:drop-shadow(0 0 8px rgba(34,211,238,.6))}
 #bug svg{width:100%;height:100%;animation:wig .25s infinite alternate}
 @keyframes wig{to{transform:rotate(8deg)}}
-#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:30;background:var(--ink);color:#14091a;font-weight:600;padding:12px 20px;border-radius:999px;transition:all .35s;pointer-events:none;max-width:90vw;text-align:center}
+.pc-skills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.pc-skills span{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--body);background:rgba(255,255,255,.03);white-space:nowrap}
+.pc-mail{display:flex;align-items:center;gap:10px;justify-content:center;min-height:46px;border-radius:12px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;transition:border-color .2s,background .2s}
+.pc-mail:hover{border-color:var(--cyan);background:rgba(34,211,238,.06)}
+.pc-mail svg{width:18px;height:18px;color:var(--cyan)}
+/* role picker */
+.fit{padding:clamp(18px,3vw,28px)}
+.fit-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.ft{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--body);font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:all .2s}
+.ft:hover{border-color:var(--cyan);color:var(--ink)}
+.ft[aria-selected=true]{background:linear-gradient(135deg,var(--blue),#06b6d4);border-color:transparent;color:#fff;box-shadow:0 10px 26px -10px rgba(34,211,238,.8)}
+.fit-head{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.fit-ico{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:var(--cyan);background:linear-gradient(135deg,rgba(59,130,246,.22),rgba(34,211,238,.12));border:1px solid rgba(34,211,238,.35)}
+.fit-ico svg{width:28px;height:28px}
+.fit-head b{display:block;font-size:20px}
+.fit-head p{margin:2px 0 0}
+.fit-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fit-list li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--body);font-size:15px;line-height:1.5;animation:fadeUp .4s ease both}
+.fit-list li:nth-child(2){animation-delay:.07s}.fit-list li:nth-child(3){animation-delay:.14s}.fit-list li:nth-child(4){animation-delay:.21s}
+.fit-list li b{display:block;color:var(--ink);font-size:15px}
+.fit-list li em{display:inline-block;margin-top:6px;font:11px "JetBrains Mono",monospace;font-style:normal;color:var(--cyan);background:rgba(34,211,238,.08);padding:2px 8px;border-radius:6px}
+.fit-list .ck{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(52,211,153,.14);color:var(--ok);font-size:13px;font-weight:800}
+/* scenario: cartoon stage */
+.scn{padding:clamp(16px,3vw,28px)}
+.stage{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px 4px 0}
+.road{position:absolute;left:6%;right:6%;bottom:58px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(34,211,238,.55) 0 10px,transparent 10px 18px)}
+.runner{position:absolute;top:-5px;left:0;width:13px;height:13px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px 3px rgba(34,211,238,.8);animation:run 6s linear infinite}
+@keyframes run{from{left:0}to{left:calc(100% - 13px)}}
+.actor{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px 10px;border:0;border-radius:18px;background:none;cursor:pointer;color:var(--body);font:inherit;transition:background .25s}
+.actor svg{width:100%;max-width:170px;height:auto;overflow:visible;transform-origin:50% 100%;animation:idle 3.2s ease-in-out infinite}
+.actor:nth-of-type(2) svg{animation-delay:.4s}.actor:nth-of-type(3) svg{animation-delay:.8s}.actor:nth-of-type(4) svg{animation-delay:1.2s}.actor:nth-of-type(5) svg{animation-delay:1.6s}
+@keyframes idle{50%{transform:translateY(-4px)}}
+.actor .shadow{fill:rgba(0,0,0,.45)}
+.actor:hover{background:rgba(255,255,255,.03)}
+.actor:hover svg{animation:hop .5s ease}
+@keyframes hop{40%{transform:translateY(-12px)}}
+.actor[aria-selected=true]{background:radial-gradient(circle at 50% 85%,rgba(34,211,238,.18),transparent 70%)}
+.actor[aria-selected=true] .shadow{fill:rgba(34,211,238,.45)}
+.actor[aria-selected=true] svg{animation:pick .6s ease, idle 3.2s ease-in-out .6s infinite}
+@keyframes pick{30%{transform:translateY(-16px) scale(1.04)}60%{transform:translateY(0) scale(.98)}}
+.albl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--mute);position:relative;z-index:1}
+.albl i{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;font:600 12px "JetBrains Mono",monospace;font-style:normal;border:1px solid var(--line2);background:#0b1325}
+.actor.done .albl i{border-color:var(--ok);color:var(--ok);background:rgba(52,211,153,.12)}
+.actor[aria-selected=true] .albl{color:var(--ink)}
+.actor[aria-selected=true] .albl i{background:var(--cyan);border-color:var(--cyan);color:#04101f;box-shadow:0 0 16px -2px rgba(34,211,238,.8)}
+.pp1{animation:floaty 2.6s ease-in-out infinite}.pp2{animation:floaty 2.6s ease-in-out 1.3s infinite}
+@keyframes floaty{50%{transform:translateY(-5px)}}
+.bugw2{transform-origin:124px 130px;animation:wig3 .3s infinite alternate}
+@keyframes wig3{to{transform:rotate(10deg)}}
+.wave{transform-origin:120px 60px;animation:wave 1.2s ease-in-out infinite}
+@keyframes wave{50%{transform:skewY(-6deg) scaleX(.94)}}
+.conf{animation:twinkle 1.8s ease-in-out infinite}
+.tap{text-align:center;color:var(--cyan);font-size:14px;font-weight:600;margin:4px 0 0;animation:floaty 1.6s ease-in-out infinite}
+.tap.gone{visibility:hidden}
+.talk{position:relative;margin-top:16px;background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(34,211,238,.05));border:1px solid rgba(34,211,238,.35);border-radius:18px;padding:clamp(18px,3vw,26px)}
+.talk-arrow{position:absolute;top:-10px;left:var(--ax,10%);width:18px;height:18px;transform:translateX(-50%) rotate(45deg);background:#0d1a2e;border-left:1px solid rgba(34,211,238,.35);border-top:1px solid rgba(34,211,238,.35);transition:left .35s ease}
+.scn-k{font:12px "JetBrains Mono",monospace;color:var(--cyan)}
+.scn-txt h3{font-size:clamp(21px,2.5vw,27px);margin:6px 0 8px}
+.scn-txt p{font-size:16.5px}
+.scn-note{display:block;background:rgba(255,255,255,.03);border:1px dashed var(--line2);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--body)}
+.scn-note b{color:var(--ink)}
+.scn-txt>*{animation:fadeUp .4s ease both}
+.scn-nav{display:flex;align-items:center;gap:14px;margin-top:18px}
+.scn-nav .btn[disabled]{opacity:.35;pointer-events:none}
+.scn-bar{flex:1;height:4px;border-radius:4px;background:rgba(148,163,184,.15);overflow:hidden}
+.scn-bar i{display:block;height:100%;width:20%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .5s ease}
+@media(max-width:820px){.stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;padding-bottom:6px;scrollbar-width:none}.stage::-webkit-scrollbar{display:none}.actor{flex:0 0 42%;scroll-snap-align:center}.road{left:0;right:auto;width:calc(42% * 5);bottom:64px}.talk-arrow{display:none}}
+@media(max-width:600px){.actor{flex-basis:58%}.road{width:calc(58% * 5)}.scn-nav .btn{padding:0 16px}}
+@media(max-width:820px){.fit-list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ft{flex:1 1 calc(50% - 8px);padding:0 10px;font-size:14px}}
+/* glance */
+.glance{padding:0 max(5vw,18px) clamp(40px,5vw,64px)}
+.gl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.gi{background:#0a1020;padding:20px 18px}
+.gi span{display:block;font:11.5px "JetBrains Mono",monospace;color:var(--mute);margin-bottom:6px}
+.gi b{font-size:16.5px;line-height:1.35;font-weight:700}
+.gi b em{font-style:normal;color:var(--cyan)}
+/* strengths */
+.grid4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.str{padding:22px 18px;transition:transform .3s,border-color .3s}
+.str:hover{transform:translateY(-4px)}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;color:var(--cyan);background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(34,211,238,.12));border:1px solid rgba(34,211,238,.25)}
+.ico svg{width:24px;height:24px}
+.str h3{margin-bottom:8px}
+.str p{font-size:15px;margin:0}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.step{position:relative;padding-right:14px}
+.num{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:600 15px "JetBrains Mono",monospace;color:var(--cyan);background:#0b1325;border:1px solid rgba(34,211,238,.4);box-shadow:0 0 20px -6px rgba(34,211,238,.6);position:relative;z-index:1;margin-bottom:14px}
+.step:not(:last-child)::after{content:"";position:absolute;left:46px;right:0;top:22px;height:2px;background:linear-gradient(90deg,rgba(34,211,238,.6),rgba(59,130,246,.15))}
+.step b{display:block;font-size:17px;margin-bottom:4px}
+.step span{display:block;color:var(--body);font-size:14px;line-height:1.5}
+/* timeline */
+.tline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 10px}
+.tline::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:linear-gradient(90deg,rgba(148,163,184,.2),var(--blue),var(--cyan))}
+.node{position:relative;background:none;border:0;color:var(--body);text-align:left;cursor:pointer;padding:40px 12px 12px;border-radius:14px;font:inherit;min-height:48px;transition:background .25s}
+.node i{position:absolute;left:12px;top:7px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid #475569;transition:all .25s}
+.node b{display:block;font-size:16px;line-height:1.3;color:var(--body)}
+.node small{display:block;font:12px "JetBrains Mono",monospace;color:var(--mute);margin-top:4px}
+.node:hover{background:rgba(255,255,255,.04)}
+.node.on{background:rgba(34,211,238,.06);box-shadow:inset 0 0 0 1px rgba(34,211,238,.45)}
+.node.on i{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 0 6px rgba(34,211,238,.18),0 0 18px rgba(34,211,238,.8)}
+.node.on b{color:var(--ink)}
+.hint{color:var(--mute);font-size:13px;margin:0 0 18px}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);position:relative;overflow:hidden;animation:fadeUp .35s ease}
+.detail::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.detail[hidden]{display:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}}
+.company{font:13px "JetBrains Mono",monospace;color:var(--cyan);margin:0 0 6px}
+.head{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:baseline;margin-bottom:18px}
+.when{color:var(--mute);font-size:14px;font-weight:500;white-space:nowrap}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,.14);color:var(--ok);vertical-align:3px;margin-left:8px;white-space:nowrap}
+ul.pts{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;color:var(--body)}
+ul.pts li{position:relative;padding-left:28px}
+ul.pts li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:6px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.35)}
+ul.pts li::after{content:"";position:absolute;left:6px;top:7px;width:5px;height:9px;border:solid var(--cyan);border-width:0 2px 2px 0;transform:rotate(45deg)}
+ul.pts li b{color:var(--ink)}
+/* project */
+.proj{padding:clamp(22px,3vw,36px)}
+.proj .top{display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;align-items:baseline;margin-bottom:22px}
+.case{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.case div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:18px}
+.case b{display:block;font:12px "JetBrains Mono",monospace;color:var(--cyan);margin-bottom:8px}
+.case p{margin:0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-block;font-size:14px;font-weight:500;padding:6px 13px;border-radius:999px;border:1px solid var(--line2);color:var(--body);background:rgba(255,255,255,.03);white-space:nowrap}
+.chip.hot{border-color:rgba(34,211,238,.45);color:var(--ink);background:rgba(34,211,238,.08)}
+/* skills, education */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.sk{padding:22px}
+.sk h3{margin-bottom:14px;font-size:17px}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ed{padding:24px}
+.ed .head{margin-bottom:6px}
+.ed p{margin:6px 0 0}
+/* contact */
+.contact{text-align:center;overflow:hidden;isolation:isolate}
+.contact::after{content:"";position:absolute;left:50%;top:50%;width:900px;height:520px;transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(closest-side,rgba(59,130,246,.28),transparent)}
+.contact h2{font-size:clamp(36px,5.5vw,60px)}
+.contact p{margin:0 auto 28px;font-size:18px}
+.contact .cta{justify-content:center}
+.addr{margin-top:20px;color:var(--mute);font-size:15px}
+.copy{background:none;border:0;color:var(--cyan);font:inherit;font-weight:600;cursor:pointer;padding:8px;min-height:44px;text-decoration:underline}
+footer{padding:24px max(5vw,18px);color:var(--mute);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:30;background:var(--ink);color:#060a14;font-weight:700;padding:12px 20px;border-radius:12px;transition:all .3s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-/* floating email on phones */
 .fab{display:none}
-@media(max-width:1000px){.gl{grid-template-columns:repeat(3,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:820px){.hero .wrap,.proj,.edu,.small{grid-template-columns:minmax(0,1fr)}ul.pts{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 8px;font-size:14px}}
-@media(max-width:600px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}.gi:last-child{grid-column:1/-1}.flow{grid-template-columns:minmax(0,1fr)}.cases li{grid-template-columns:44px minmax(0,1fr) auto}nav .wrap{gap:6px}.links{width:100%;justify-content:space-between;flex-wrap:wrap;gap:0}.links a{padding:8px 6px;font-size:13.5px}.fab{display:inline-flex;position:fixed;right:16px;bottom:16px;z-index:15}.hero h1{font-size:clamp(44px,13vw,60px)}.lead{font-size:16px}.cta .btn{flex:1 1 auto;justify-content:center}.runner{font-size:13px}.gi{padding:16px 14px}.gi b{font-size:17px}.ladder .arrow{transform:rotate(90deg)}.ladder{flex-direction:column;align-items:flex-start}.contact .cta .btn{width:100%}.phone{width:100%}}
-#bug{width:40px;height:40px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.cases li,.sum{opacity:1;transform:none;transition:none}.hero::before,.hero::after,.pulse,.cmd .caret,.st.run,#bug svg{animation:none}#bug{display:none}}
+@media(max-width:1000px){.gl{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(3,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.step::after{display:none}}
+@media(max-width:820px){.hero .wrap,.edu,.case{grid-template-columns:minmax(0,1fr)}ul.pts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.tline{grid-template-columns:minmax(0,1fr);gap:4px;padding-left:4px}.tline::before{left:13px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(180deg,rgba(148,163,184,.2),var(--blue),var(--cyan))}.node{padding:12px 12px 12px 40px}.node i{left:5px;top:16px}}
+@media(max-width:600px){nav .wrap{gap:6px}.links{width:100%;justify-content:space-between;gap:0}.links a{padding:8px 6px;font-size:13.5px}.hero h1{font-size:clamp(40px,12vw,56px)}.cta .btn{flex:1 1 auto}.pc-stats{gap:8px}.pc-stats div{padding:10px 9px}.pc-stats b{font-size:15px}.pc-stats span{font-size:12px}.pcard{padding:18px}.gl{grid-template-columns:repeat(2,minmax(0,1fr))}.gi:nth-child(3){grid-column:1/-1}.grid4,.flow{grid-template-columns:minmax(0,1fr)}.contact .btn{width:100%}.fab{display:inline-flex;position:fixed;right:16px;bottom:16px;z-index:15}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.glow1,.glow2,.dot,.caret,.detail,.pcard-wrap,.avatar,.avatar span,.st.prog::before,.st.wait::before,.actor svg,.runner,.pp1,.pp2,.bugw2,.wave,.conf,.tap,.scn-txt>*,.fit-list li,.scn-bar i,#bug svg,.fl1,.fl2,.fl3,.flow-line,.bugw,.spark circle{animation:none}#bug{display:none}}
 </style>
 </head>
 <body>
-<div id="spot"></div>
 
 <nav>
   <div class="wrap">
     <a class="logo" href="#top"><span class="mono">MK</span>Michelle Koh</a>
     <div class="links">
+      <a href="#fit">Role fit</a>
       <a href="#experience">Experience</a>
-      <a href="#how">How I test</a>
+      <a href="#project">Project</a>
       <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
@@ -189,32 +292,83 @@ footer b{color:var(--soft);font-weight:500}
 
 <main>
 <header class="hero" id="top">
+  <div class="glow1"></div><div class="glow2"></div>
   <div class="wrap">
     <div>
-      <div class="status"><span class="pulse"></span>Open to QA opportunities · Malaysia</div>
-      <h1>Michelle <span class="grad">Koh</span></h1>
-      <p class="role"><b>QA Engineer</b> who catches bugs before your users do.</p>
-      <p class="lead">I test software from requirement review all the way to release, across QAT, UAT, pre-production and production. Promoted to QA Engineer within a year of joining.</p>
+      <div class="status"><span class="dot"></span>Open to QA, Business Analyst &amp; Product roles · Malaysia</div>
+      <h1>Michelle <span class="grad">Koh</span> Mei Xian</h1>
+      <p class="role">QA Engineer → <span class="typed" id="typed">Business Analyst</span><span class="caret"></span></p>
+      <p class="lead">I work where business requirements meet delivery. I review requirements, work closely with Product Owners and developers, and make sure every release does what the business needs.</p>
       <div class="cta">
-        <a class="btn main" href="#contact">Hire me
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn main" href="#contact">Get in touch
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn" href="https://www.linkedin.com/in/michelle-koh-1615b4305/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a>
       </div>
     </div>
 
-    <div class="runner-box">
-      <div class="runner" aria-label="My career shown as a test run">
-        <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>michelle-koh · career.spec</span></div>
-        <div class="cmd" id="cmd"><span id="typed"></span><span class="caret"></span></div>
-        <ul class="cases" id="cases">
-          <li><span class="id">TC-01</span><span class="name">BSc (Hons) Computer Science<small>UTAR · 2022–2025</small></span><span class="st pass">PASS</span></li>
-          <li><span class="id">TC-02</span><span class="name">IT Support Intern<small>Wincom IT Solutions · 2024–2025</small></span><span class="st pass">PASS</span></li>
-          <li><span class="id">TC-03</span><span class="name">Associate QA Engineer<small>SnSoft · Nov 2025</small></span><span class="st pass">PASS</span></li>
-          <li><span class="id">TC-04</span><span class="name">Promoted to QA Engineer<small>SnSoft · Oct 2026</small></span><span class="st pass">PASS</span></li>
-          <li><span class="id">TC-05</span><span class="name">Join your team<small>Waiting for your message…</small></span><span class="st run">RUNNING</span></li>
-        </ul>
-        <div class="sum" id="sum"><span><b>4 passed</b> · 1 running · 0 failed</span><span>Bugs left open: 0</span></div>
+    <div class="pcard-wrap">
+      <div class="pcard" id="pcard">
+        <div class="pc-top"><span>Profile</span><b><i class="dot"></i>Available</b></div>
+        <div class="pc-art" aria-hidden="true">
+          <svg viewBox="0 0 520 150">
+            <defs>
+              <linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+              <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="rgba(148,163,184,.18)"/></pattern>
+            </defs>
+            <rect width="520" height="150" rx="14" fill="url(#dots)"/>
+            <path class="flow-line" d="M128 78 C 170 40, 210 40, 236 64 M300 70 C 330 100, 370 104, 398 82" fill="none" stroke="url(#ag)" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+            <g class="fl1">
+              <rect x="30" y="30" width="96" height="92" rx="12" fill="#0f1a30" stroke="rgba(59,130,246,.55)"/>
+              <rect x="30" y="30" width="96" height="20" rx="12" fill="rgba(59,130,246,.25)"/>
+              <rect x="30" y="42" width="96" height="8" fill="rgba(59,130,246,.25)"/>
+              <circle cx="42" cy="40" r="3" fill="#22d3ee"/>
+              <g stroke-linecap="round" stroke-width="2">
+                <path d="M42 66l4 4 7-8" stroke="#34d399" fill="none"/><path d="M60 67h52" stroke="rgba(148,163,184,.5)"/>
+                <path d="M42 84l4 4 7-8" stroke="#34d399" fill="none"/><path d="M60 85h40" stroke="rgba(148,163,184,.5)"/>
+                <rect x="41" y="99" width="11" height="11" rx="3" fill="none" stroke="#22d3ee"/><path d="M60 105h46" stroke="rgba(148,163,184,.5)"/>
+              </g>
+            </g>
+            <g class="fl2">
+              <circle cx="268" cy="70" r="34" fill="rgba(34,211,238,.08)" stroke="url(#ag)" stroke-width="3"/>
+              <path d="M292 94l20 20" stroke="url(#ag)" stroke-width="7" stroke-linecap="round"/>
+              <g class="bugw">
+                <g stroke="#67e8f9" stroke-width="1.6" stroke-linecap="round"><path d="M262 66l-7-3M262 72h-8M262 78l-7 3M274 66l7-3M274 72h8M274 78l7 3M264 59l-3-4M272 59l3-4"/></g>
+                <ellipse cx="268" cy="72" rx="7" ry="9" fill="#22d3ee"/><circle cx="268" cy="61" r="4" fill="#0b1325" stroke="#67e8f9" stroke-width="1.2"/>
+                <path d="M268 63v17" stroke="#060a14" stroke-width="1.2"/>
+              </g>
+            </g>
+            <g class="fl3">
+              <rect x="400" y="34" width="92" height="86" rx="12" fill="#0f1a30" stroke="rgba(34,211,238,.55)"/>
+              <rect x="414" y="92" width="12" height="16" rx="3" fill="rgba(59,130,246,.6)"/>
+              <rect x="432" y="80" width="12" height="28" rx="3" fill="rgba(59,130,246,.75)"/>
+              <rect x="450" y="66" width="12" height="42" rx="3" fill="#3b82f6"/>
+              <rect x="468" y="52" width="12" height="56" rx="3" fill="#22d3ee"/>
+              <path d="M474 52V36" stroke="#e8edf7" stroke-width="1.6"/><path d="M474 36h12l-3 4 3 4h-12z" fill="#34d399"/>
+            </g>
+            <g class="spark"><circle cx="190" cy="34" r="3" fill="#22d3ee"/><circle cx="352" cy="118" r="2.5" fill="#3b82f6"/><circle cx="500" cy="22" r="2" fill="#67e8f9"/></g>
+            <text x="78" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#75829a">requirements</text>
+            <text x="268" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#75829a">quality</text>
+            <text x="446" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#75829a">delivery</text>
+          </svg>
+        </div>
+        <div class="pc-stats">
+          <div><b>1 yr</b><span>in software delivery</span></div>
+          <div><b class="grad">Promoted</b><span>within a year</span></div>
+          <div><b>3</b><span>languages</span></div>
+        </div>
+        <div class="pc-run">
+          <div class="pc-runh"><span>career.spec</span><span>3 passed · 1 in progress · 1 pending</span></div>
+          <div class="pr"><b>BSc (Hons) Computer Science<small>UTAR · 2022 – 2025</small></b><em class="st pass">PASS</em></div>
+          <div class="pr"><b>IT Support Intern<small>Wincom IT Solutions · Oct 2024 – Jan 2025</small></b><em class="st pass">PASS</em></div>
+          <div class="pr"><b>Associate QA Engineer<small>SnSoft · Nov 2025 – Oct 2026</small></b><em class="st pass">PASS</em></div>
+          <div class="pr now"><b>QA Engineer<small>SnSoft · Oct 2026 – Present</small></b><em class="st prog">IN PROGRESS</em></div>
+          <div class="pr"><b>Business Analyst · Product Owner · Project Manager<small>Next goal</small></b><em class="st wait">PENDING</em></div>
+        </div>
+        <div class="pc-skills">
+          <span>Requirement analysis</span><span>Agile &amp; Scrum</span><span>Stakeholder communication</span><span>UAT</span><span>AI tools (Claude)</span>
+        </div>
+        <a class="pc-mail" href="mailto:mkoh517@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>mkoh517@gmail.com</a>
       </div>
     </div>
   </div>
@@ -223,134 +377,232 @@ footer b{color:var(--soft);font-weight:500}
 <section class="glance" aria-label="At a glance">
   <div class="wrap gl reveal">
     <div class="gi"><span>Current role</span><b>QA Engineer <em>@ SnSoft</em></b></div>
-    <div class="gi"><span>QA experience</span><b>1 year · <em>promoted</em></b></div>
-    <div class="gi"><span>Education</span><b>BSc (Hons) CS, UTAR</b></div>
+    <div class="gi"><span>Experience</span><b>1 year in software delivery · <em>promoted</em></b></div>
+    <div class="gi"><span>Career focus</span><b>Business Analyst · Product Owner · Project Manager</b></div>
+    <div class="gi"><span>Education</span><b>BSc (Hons) Computer Science, UTAR</b></div>
     <div class="gi"><span>Languages</span><b>English, Chinese, Malay</b></div>
-    <div class="gi"><span>Location</span><b>Malaysia</b></div>
+  </div>
+</section>
+
+<section class="band" id="fit">
+  <div class="wrap">
+    <h2 class="reveal">Hiring for which role?</h2>
+    <p class="sub reveal">Pick a role and see how my background fits it.</p>
+    <div class="fit glass reveal">
+      <div class="fit-tabs" role="tablist" aria-label="Choose a role">
+        <button type="button" role="tab" class="ft" data-r="ba" aria-selected="true">Business Analyst</button>
+        <button type="button" role="tab" class="ft" data-r="po" aria-selected="false">Product Owner</button>
+        <button type="button" role="tab" class="ft" data-r="pm" aria-selected="false">Project Manager</button>
+        <button type="button" role="tab" class="ft" data-r="qa" aria-selected="false">QA Engineer</button>
+      </div>
+      <div class="fit-body" role="tabpanel" aria-live="polite">
+        <div class="fit-head"><span class="fit-ico" id="fitIco"></span><div><b id="fitTitle"></b><p id="fitLine"></p></div></div>
+        <ul class="fit-list" id="fitList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="strengths">
+  <div class="wrap">
+    <h2 class="reveal">What I bring</h2>
+    <p class="sub reveal">Strengths from my QA work that carry straight into business and product roles.</p>
+    <div class="grid4">
+      <div class="str glass reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+        <h3>Requirement analysis</h3>
+        <p>I turn project requirements into clear test plans, and spot gaps and unclear points before they become problems.</p>
+      </div>
+      <div class="str glass reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M12.5 17c.7-1.6 2.3-2.5 4.5-2.5 2.2 0 3.8 1.2 4.5 3.5"/></svg></div>
+        <h3>Stakeholder communication</h3>
+        <p>I work with Product Owners and developers every day, so issues are understood, agreed and resolved.</p>
+      </div>
+      <div class="str glass reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></div>
+        <h3>Agile delivery</h3>
+        <p>I handle QA for Agile projects on my own, from sprint planning through UAT and release.</p>
+      </div>
+      <div class="str glass reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11l5 5v9a1 1 0 0 1-1 1H4z"/><path d="M15 5v5h5M8 14h8M8 17h5"/></svg></div>
+        <h3>Documentation &amp; AI tools</h3>
+        <p>I keep the team's GitHub and knowledge base up to date, and use AI (Claude) to produce test plans faster.</p>
+      </div>
+      <div class="str glass reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Quality mindset</h3>
+        <p>My QA background means I think about risks, edge cases and user impact before anything ships.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="shirt" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+      <linearGradient id="flagg" x1="0" x2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+      <symbol id="girl" viewBox="0 0 120 200">
+        <path d="M28 56C28 18 92 18 92 56L97 114C80 121 40 121 23 114Z" fill="#2a1a2e"/>
+        <rect x="54" y="80" width="12" height="16" rx="4" fill="#f2c9ad"/>
+        <rect x="40" y="146" width="14" height="42" rx="6" fill="#1e293b"/><rect x="66" y="146" width="14" height="42" rx="6" fill="#1e293b"/>
+        <ellipse cx="46" cy="190" rx="11" ry="5" fill="#0f172a"/><ellipse cx="74" cy="190" rx="11" ry="5" fill="#0f172a"/>
+        <path d="M34 99Q60 89 86 99L92 151Q60 159 28 151Z" fill="url(#shirt)"/>
+        <path d="M52 94l8 10 8-10" fill="none" stroke="#e0f2fe" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M35 104Q20 126 24 145" stroke="#f2c9ad" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M85 104Q100 126 96 145" stroke="#f2c9ad" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="60" cy="54" r="28" fill="#f6d5bf"/>
+        <path d="M30 60A30 36 0 0 1 90 60C86 47 77 40 66 38C58 45 46 47 38 46C34 50 31 55 30 60Z" fill="#2a1a2e"/>
+        <ellipse cx="50" cy="59" rx="3" ry="4" fill="#1e1b2e"/><ellipse cx="70" cy="59" rx="3" ry="4" fill="#1e1b2e"/>
+        <circle cx="51" cy="57.5" r="1" fill="#fff"/><circle cx="71" cy="57.5" r="1" fill="#fff"/>
+        <circle cx="43" cy="67" r="4" fill="#fda4af" opacity=".55"/><circle cx="77" cy="67" r="4" fill="#fda4af" opacity=".55"/>
+        <path d="M53 69Q60 75 67 69" stroke="#1e1b2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="wrap">
+    <h2 class="reveal">Walk through a feature with me</h2>
+    <p class="sub reveal">A new feature request arrives. Tap each character to see what I do at that step.</p>
+    <div class="scn glass reveal">
+      <div class="stage" role="tablist" aria-label="Steps of a feature">
+        <div class="road" aria-hidden="true"><span class="runner"></span></div>
+        <button type="button" role="tab" class="actor" data-i="0" aria-selected="true" aria-label="Step 1: Request. Tap to see what I do">
+          <svg viewBox="0 0 160 220" aria-hidden="true"><ellipse class="shadow" cx="80" cy="210" rx="44" ry="7"/><g class="pp1"><rect x="2" y="26" width="38" height="26" rx="4" fill="#0f1a30" stroke="#22d3ee" stroke-width="1.5"/><path d="M2 28l19 14 19-14" fill="none" stroke="#22d3ee" stroke-width="1.5"/></g><use href="#girl" x="20" y="14" width="120" height="200"/><g><rect x="104" y="120" width="40" height="52" rx="6" fill="#eef2fa"/><path d="M112 136h24M112 146h18M112 156h22" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="144" cy="120" r="11" fill="#22d3ee"/><text x="144" y="125" text-anchor="middle" font-size="15" font-weight="800" fill="#04101f">!</text></g></svg>
+          <span class="albl"><i>1</i>Request</span>
+        </button>
+        <button type="button" role="tab" class="actor" data-i="1" aria-selected="false" aria-label="Step 2: Clarify. Tap to see what I do">
+          <svg viewBox="0 0 160 220" aria-hidden="true"><ellipse class="shadow" cx="80" cy="210" rx="44" ry="7"/><g class="pp1"><rect x="0" y="4" width="50" height="38" rx="12" fill="#0f1a30" stroke="#22d3ee" stroke-width="1.5"/><path d="M30 42l6 10 4-10" fill="#0f1a30" stroke="#22d3ee" stroke-width="1.5"/><text x="25" y="33" text-anchor="middle" font-size="24" font-weight="800" fill="#22d3ee">?</text></g><use href="#girl" x="20" y="14" width="120" height="200"/><g class="pp2"><rect x="108" y="12" width="52" height="38" rx="12" fill="rgba(59,130,246,.35)" stroke="#3b82f6" stroke-width="1.5"/><text x="134" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#93c5fd">PO</text><path d="M124 38l6 5 10-10" stroke="#34d399" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>
+          <span class="albl"><i>2</i>Clarify</span>
+        </button>
+        <button type="button" role="tab" class="actor" data-i="2" aria-selected="false" aria-label="Step 3: Plan. Tap to see what I do">
+          <svg viewBox="0 0 160 220" aria-hidden="true"><ellipse class="shadow" cx="80" cy="210" rx="44" ry="7"/><use href="#girl" x="20" y="14" width="120" height="200"/><g><rect x="46" y="114" width="70" height="46" rx="6" fill="#0f1a30" stroke="#22d3ee" stroke-width="2"/><path d="M54 128l3 3 6-6M54 141l3 3 6-6" stroke="#34d399" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M68 129h38M68 142h30" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><path d="M36 160h90l-8 10H44z" fill="#334155"/></g><g class="pp1"><path d="M136 30l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#22d3ee"/><text x="136" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#22d3ee">AI</text></g></svg>
+          <span class="albl"><i>3</i>Plan</span>
+        </button>
+        <button type="button" role="tab" class="actor" data-i="3" aria-selected="false" aria-label="Step 4: Validate. Tap to see what I do">
+          <svg viewBox="0 0 160 220" aria-hidden="true"><ellipse class="shadow" cx="80" cy="210" rx="44" ry="7"/><use href="#girl" x="20" y="14" width="120" height="200"/><g><path d="M110 152l-10 12" stroke="#22d3ee" stroke-width="7" stroke-linecap="round"/><circle cx="124" cy="128" r="22" fill="rgba(34,211,238,.12)" stroke="#22d3ee" stroke-width="5"/><g class="bugw2"><g stroke="#67e8f9" stroke-width="1.4" stroke-linecap="round"><path d="M119 124l-6-3M119 130h-7M119 136l-6 3M129 124l6-3M129 130h7M129 136l6 3"/></g><ellipse cx="124" cy="131" rx="6" ry="8" fill="#22d3ee"/><circle cx="124" cy="121" r="3.5" fill="#0b1325" stroke="#67e8f9"/></g></g></svg>
+          <span class="albl"><i>4</i>Validate</span>
+        </button>
+        <button type="button" role="tab" class="actor" data-i="4" aria-selected="false" aria-label="Step 5: Release. Tap to see what I do">
+          <svg viewBox="0 0 160 220" aria-hidden="true"><ellipse class="shadow" cx="80" cy="210" rx="44" ry="7"/><g class="conf"><rect x="10" y="20" width="6" height="10" rx="2" fill="#22d3ee" transform="rotate(20 13 25)"/><rect x="40" y="6" width="6" height="10" rx="2" fill="#34d399" transform="rotate(-25 43 11)"/><rect x="146" y="40" width="6" height="10" rx="2" fill="#3b82f6" transform="rotate(35 149 45)"/><circle cx="30" cy="54" r="3" fill="#fbbf24"/><circle cx="150" cy="16" r="3" fill="#f472b6"/></g><use href="#girl" x="20" y="14" width="120" height="200"/><g><path d="M118 168V44" stroke="#e8edf7" stroke-width="4" stroke-linecap="round"/><path class="wave" d="M120 46h38l-10 15 10 15h-38z" fill="url(#flagg)"/></g></svg>
+          <span class="albl"><i>5</i>Release</span>
+        </button>
+      </div>
+      <p class="tap" id="tapHint">Tap a character to see what I do</p>
+      <div class="talk" role="tabpanel" aria-live="polite">
+        <span class="talk-arrow" id="talkArrow"></span>
+        <div class="scn-txt" id="scnTxt"></div>
+      </div>
+      <div class="scn-nav">
+        <button type="button" class="btn" id="scnPrev">Back</button>
+        <div class="scn-bar"><i id="scnBar"></i></div>
+        <button type="button" class="btn main" id="scnNext">Next step</button>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="band" id="experience">
   <div class="wrap">
     <h2 class="reveal">Experience</h2>
-    <p class="sub reveal">From IT support to QA Engineer in two years.</p>
-    <div class="jobs">
-      <article class="job now reveal">
-        <div class="head"><h3>QA Engineer <span class="badge">Promoted</span></h3><span class="when">Nov 2025 – Present</span></div>
-        <p class="co">SnSoft Sdn Bhd</p>
-        <div class="ladder">
-          <div class="rung">Associate QA Engineer<small>Nov 2025 – Oct 2026</small></div>
-          <span class="arrow">→</span>
-          <div class="rung top">QA Engineer<small>Oct 2026 – Present</small></div>
-        </div>
-        <ul class="pts">
-          <li>Write and execute test plans and test cases from project requirements</li>
-          <li>Test across QAT, UAT, Pre-Production and Production</li>
-          <li>Find and report bugs, and follow up with developers until they're fixed</li>
-          <li>Own the full testing flow, from requirement review to release</li>
-          <li>Run sprint and regression testing in Agile projects</li>
-          <li>Work closely with developers and product so features meet quality standards</li>
-          <li>Test on multiple projects at once and keep releases smooth</li>
-        </ul>
-      </article>
-      <div class="small">
-        <article class="job reveal">
-          <div class="head"><h3>IT Support Intern</h3><span class="when">Oct 2024 – Jan 2025</span></div>
-          <p class="co">Wincom IT Solutions Sdn Bhd</p>
-          <ul class="pts">
-            <li>First-level support: customer calls, system questions and ERP troubleshooting</li>
-            <li>Wrote user guides and short tutorial videos for new clients</li>
-          </ul>
-        </article>
-        <article class="job reveal">
-          <div class="head"><h3>Customer Service Assistant</h3><span class="when">May 2024 – Jun 2024</span></div>
-          <p class="co">Mattel (event staff)</p>
-          <ul class="pts">
-            <li>Kept inventory records during a toy sales event</li>
-            <li>Handled customer questions and vouchers with friendly, clear service</li>
-          </ul>
-        </article>
-      </div>
+    <p class="sub reveal">From customer service to QA Engineer, step by step.</p>
+    <div class="tline reveal" role="tablist" aria-label="My roles over time">
+      <button class="node" type="button" role="tab" id="t-mattel" aria-controls="p-mattel" aria-selected="false"><i></i><b>Customer Service Assistant</b><small>May – Jun 2024</small></button>
+      <button class="node" type="button" role="tab" id="t-wincom" aria-controls="p-wincom" aria-selected="false"><i></i><b>IT Support Intern</b><small>Oct 2024 – Jan 2025</small></button>
+      <button class="node" type="button" role="tab" id="t-assoc" aria-controls="p-assoc" aria-selected="false"><i></i><b>Associate QA Engineer</b><small>Nov 2025 – Oct 2026</small></button>
+      <button class="node on" type="button" role="tab" id="t-qa" aria-controls="p-qa" aria-selected="true"><i></i><b>QA Engineer</b><small>Oct 2026 – Present</small></button>
     </div>
+    <p class="hint">Tap a role to see what I did there</p>
+
+    <article class="detail" id="p-qa" role="tabpanel" aria-labelledby="t-qa">
+      <p class="company">SnSoft Sdn Bhd</p>
+      <div class="head"><h3>QA Engineer <span class="badge">Promoted</span></h3><span class="when">Oct 2026 – Present</span></div>
+      <ul class="pts">
+        <li><b>Handle QA for Agile projects independently</b>, from planning to release</li>
+        <li>Use AI (Claude) to write test plans and test cases faster</li>
+        <li>Run tests across QAT, UAT, Pre-Production and Production, sometimes with AI-assisted test runs</li>
+        <li>Maintain the team's shared GitHub repository and knowledge base (KB)</li>
+        <li>Work directly with the Product Owner and developers to keep releases on track</li>
+      </ul>
+    </article>
+    <article class="detail" id="p-assoc" role="tabpanel" aria-labelledby="t-assoc" hidden>
+      <p class="company">SnSoft Sdn Bhd</p>
+      <div class="head"><h3>Associate QA Engineer</h3><span class="when">Nov 2025 – Oct 2026</span></div>
+      <ul class="pts">
+        <li>Wrote test plans and test cases from project requirements</li>
+        <li>Ran tests across QAT, UAT, Pre-Production and Production</li>
+        <li>Co-handled QA for Agile projects alongside a senior QA</li>
+        <li>Worked with the Product Owner and developers to report and resolve issues</li>
+      </ul>
+    </article>
+    <article class="detail" id="p-wincom" role="tabpanel" aria-labelledby="t-wincom" hidden>
+      <p class="company">Wincom IT Solutions Sdn Bhd</p>
+      <div class="head"><h3>IT Support Intern</h3><span class="when">Oct 2024 – Jan 2025</span></div>
+      <ul class="pts">
+        <li>First-level support: customer calls, system questions and ERP troubleshooting</li>
+        <li>Wrote user guides and short tutorial videos for new clients</li>
+      </ul>
+    </article>
+    <article class="detail" id="p-mattel" role="tabpanel" aria-labelledby="t-mattel" hidden>
+      <p class="company">Mattel</p>
+      <div class="head"><h3>Customer Service Assistant (Event Staff)</h3><span class="when">May 2024 – Jun 2024</span></div>
+      <ul class="pts">
+        <li>Kept inventory records during a toy sales event</li>
+        <li>Handled customer questions and vouchers with friendly, clear service</li>
+      </ul>
+    </article>
   </div>
 </section>
 
-<section class="band alt" id="how">
-  <div class="wrap">
-    <h2 class="reveal">How I test</h2>
-    <p class="sub reveal">The same careful flow on every release.</p>
-    <div class="flow">
-      <div class="stage reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><b>Review</b><span>Read the requirements and ask questions early</span></div>
-      <div class="stage reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Plan</b><span>Write the test plan and test cases</span></div>
-      <div class="stage reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4l12 8-12 8z"/></svg><b>Execute</b><span>Run tests in every environment, sprint by sprint</span></div>
-      <div class="stage reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="14" rx="5" ry="6"/><path d="M12 8V20M7 11H3M21 11h-4M7 17H4M20 17h-3M9 5l1.5 2.5M15 5l-1.5 2.5"/></svg><b>Report</b><span>Log clear bugs and follow up until fixed</span></div>
-      <div class="stage reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg><b>Release</b><span>Regression test, then sign off</span></div>
-    </div>
-    <div class="envs reveal">Environments:
-      <span class="chip">QAT</span><span class="chip">UAT</span><span class="chip">Pre-Production</span><span class="chip">Production</span>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="projects">
+<section class="band alt" id="project">
   <div class="wrap">
     <h2 class="reveal">Project</h2>
-    <p class="sub reveal">My final year project at UTAR.</p>
-    <div class="proj reveal">
-      <div>
-        <h3>Intelligent Travel Planning and Recommendation Platform</h3>
-        <p class="co" style="margin-top:6px">Individual project</p>
-        <p>A personalised travel planner that uses hybrid recommendation techniques to suggest places based on each user's preferences. It builds smart itineraries and helps users manage their trips.</p>
-        <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
+    <p class="sub reveal">My final year project at UTAR, from idea to working product.</p>
+    <div class="proj glass reveal">
+      <div class="top"><h3>Intelligent Travel Planning and Recommendation Platform</h3><span class="when">Individual project · 2025</span></div>
+      <div class="case">
+        <div><b>The idea</b><p>A travel planner that gives each user suggestions that match their own preferences.</p></div>
+        <div><b>What it does</b><p>Builds smart itineraries, helps users manage their trips, and recommends places using hybrid recommendation techniques.</p></div>
+        <div><b>My role</b><p>Planned, designed and built the whole platform on my own, from features to front end and back end.</p></div>
       </div>
-      <div>
-        <div class="phone" aria-label="Illustration of a generated itinerary">
-          <div class="top"><span>9:41</span><span>My trips</span></div>
-          <div class="trip">3 days in Penang</div>
-          <div class="day"><i>Day 1</i><span>George Town street art walk</span></div>
-          <div class="day"><i>Day 2</i><span class="rec">Penang Hill · picked for you</span></div>
-          <div class="day"><i>Day 3</i><span>Batu Ferringhi sunset</span></div>
-        </div>
-        <p class="note">Illustration of the idea, not a real screenshot</p>
-      </div>
+      <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span></div>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="skills">
+<section class="band" id="skills">
   <div class="wrap">
     <h2 class="reveal">Skills</h2>
-    <p class="sub reveal">What I bring to a QA team.</p>
+    <p class="sub reveal">Business, delivery and technical skills.</p>
     <div class="skills">
-      <div class="sk reveal"><h3>Testing</h3><div class="chips"><span class="chip hot">Test planning</span><span class="chip hot">Test case design</span><span class="chip hot">Bug reporting</span><span class="chip hot">Regression testing</span><span class="chip">Sprint testing</span><span class="chip">UAT</span><span class="chip">Agile</span></div></div>
-      <div class="sk reveal"><h3>Programming</h3><div class="chips"><span class="chip hot">SQL</span><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">HTML / CSS</span></div></div>
-      <div class="sk reveal"><h3>Tools</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">Visual Studio</span><span class="chip">Android Studio</span><span class="chip">Figma</span><span class="chip">Microsoft Access</span><span class="chip">Microsoft Office</span></div></div>
-      <div class="sk reveal"><h3>Soft skills</h3><div class="chips"><span class="chip">Detail-oriented</span><span class="chip">Proactive</span><span class="chip">Well organized</span><span class="chip">Clear communication</span><span class="chip">Teamwork</span></div></div>
+      <div class="sk glass reveal"><h3>Business &amp; delivery</h3><div class="chips"><span class="chip">Requirement analysis</span><span class="chip">Agile &amp; Scrum</span><span class="chip">Stakeholder communication</span><span class="chip">UAT</span><span class="chip">Release coordination</span><span class="chip">Documentation</span></div></div>
+      <div class="sk glass reveal"><h3>Quality assurance</h3><div class="chips"><span class="chip">Test planning</span><span class="chip">Test case design</span><span class="chip">Regression testing</span><span class="chip">Issue tracking</span></div></div>
+      <div class="sk glass reveal"><h3>Tools</h3><div class="chips"><span class="chip">GitHub</span><span class="chip">Claude (AI)</span><span class="chip">Figma</span><span class="chip">Excel</span><span class="chip">PowerPoint</span><span class="chip">MySQL</span></div></div>
+      <div class="sk glass reveal"><h3>Technical</h3><div class="chips"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span></div></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="education">
+<section class="band alt" id="education">
   <div class="wrap">
     <h2 class="reveal">Education</h2>
     <p class="sub reveal">Universiti Tunku Abdul Rahman (UTAR)</p>
     <div class="edu">
-      <div class="ed reveal">
+      <div class="ed glass reveal">
         <div class="head"><h3>Bachelor of Computer Science (Honours)</h3><span class="when">2022 – 2025</span></div>
         <p>Software engineering, databases, system design, mobile applications, cybersecurity and digital media.</p>
       </div>
-      <div class="ed reveal">
+      <div class="ed glass reveal">
         <div class="head"><h3>Foundation in Arts</h3><span class="when">2021 – 2022</span></div>
-        <p>Management and Accountancy. Economics, accounting, management and business mathematics. MUET Band 4.0.</p>
+        <p>Management and Accountancy: economics, accounting, management and business mathematics. MUET Band 4.0.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band alt contact" id="contact">
+<section class="band contact" id="contact">
   <div class="wrap reveal">
-    <h2>Let's build quality together.</h2>
-    <p>I'm open to QA roles where I can keep growing. Email is the quickest way to reach me.</p>
+    <h2>Let's work together.</h2>
+    <p>I'm open to QA, Business Analyst and Product roles where I can keep growing. Email is the quickest way to reach me.</p>
     <div class="cta">
       <a class="btn main" href="mailto:mkoh517@gmail.com">Email me</a>
       <a class="btn" href="https://www.linkedin.com/in/michelle-koh-1615b4305/" target="_blank" rel="noopener">Connect on LinkedIn</a>
@@ -360,12 +612,10 @@ footer b{color:var(--soft);font-weight:500}
 </section>
 </main>
 
-<footer>© <span id="yr">2026</span> Michelle Koh Mei Xian · <b>Spotted the bug crawling around? Click it.</b></footer>
-
-<a class="btn main fab" href="#contact">Hire me</a>
-
+<footer>© <span id="yr">2026</span> Michelle Koh Mei Xian · Spotted a bug crawling around? Click it.</footer>
+<a class="btn main fab" href="#contact">Contact me</a>
 <button id="bug" type="button" aria-label="A bug. Click to catch it">
-  <svg viewBox="0 0 40 40"><g stroke="#ff8fa3" stroke-width="2" stroke-linecap="round"><path d="M12 16l-6-3M12 22H5M12 28l-6 3M28 16l6-3M28 22h7M28 28l6 3M16 9l-3-4M24 9l3-4"/></g><ellipse cx="20" cy="23" rx="9" ry="11" fill="#ff5c7f"/><circle cx="20" cy="11" r="5" fill="#2a1b33" stroke="#ff8fa3" stroke-width="1.5"/><path d="M20 13v20" stroke="#14091a" stroke-width="1.5"/><circle cx="16" cy="20" r="2" fill="#14091a"/><circle cx="24" cy="26" r="2" fill="#14091a"/><circle cx="17" cy="29" r="1.5" fill="#14091a"/></svg>
+  <svg viewBox="0 0 40 40"><g stroke="#67e8f9" stroke-width="2" stroke-linecap="round"><path d="M12 16l-6-3M12 22H5M12 28l-6 3M28 16l6-3M28 22h7M28 28l6 3M16 9l-3-4M24 9l3-4"/></g><ellipse cx="20" cy="23" rx="9" ry="11" fill="#22d3ee"/><circle cx="20" cy="11" r="5" fill="#0b1325" stroke="#67e8f9" stroke-width="1.5"/><path d="M20 13v20" stroke="#060a14" stroke-width="1.5"/><circle cx="16" cy="20" r="2" fill="#060a14"/><circle cx="24" cy="26" r="2" fill="#060a14"/><circle cx="17" cy="29" r="1.5" fill="#060a14"/></svg>
 </button>
 <div id="toast" role="status"></div>
 
@@ -374,41 +624,157 @@ footer b{color:var(--soft);font-weight:500}
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => document.querySelector(s);
 
-  // typing command then test cases
-  const cmdText = '$ npm test career.spec';
+  // role typing: QA Engineer -> aspiring roles
+  const roles = ['Business Analyst', 'Product Owner', 'Project Manager'];
   const typed = $('#typed');
-  const cases = [...document.querySelectorAll('#cases li')];
-  const showCases = () => { cases.forEach((li, i) => setTimeout(() => li.classList.add('on'), i * 420)); setTimeout(() => $('#sum').classList.add('on'), cases.length * 420 + 100); };
-  if (reduce) { typed.textContent = cmdText; cases.forEach(li => li.classList.add('on')); $('#sum').classList.add('on'); }
-  else { let i = 0; const t = setInterval(() => { typed.textContent = cmdText.slice(0, ++i); if (i >= cmdText.length) { clearInterval(t); setTimeout(showCases, 300); } }, 55); }
+  if (!reduce) {
+    let r = 0, i = roles[0].length, del = true;
+    const tick = () => {
+      const word = roles[r];
+      if (del) { i--; if (i <= 0) { del = false; r = (r + 1) % roles.length; } }
+      else { i++; if (i >= roles[r].length) { del = true; typed.textContent = roles[r]; return setTimeout(tick, 1800); } }
+      typed.textContent = roles[r].slice(0, Math.max(i, 0)) || '​';
+      setTimeout(tick, del ? 45 : 80);
+    };
+    setTimeout(tick, 2200);
+  }
+
+  // card glow follows pointer
+  const pc = $('#pcard');
+  pc.addEventListener('pointermove', e => { const r = pc.getBoundingClientRect(); pc.style.setProperty('--mx', (e.clientX - r.left) + 'px'); pc.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+
+  // ----- role picker -----
+  const ICON = {
+    ba: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+    po: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>',
+    pm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg>',
+    qa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>'
+  };
+  const FIT = {
+    ba: { t: 'Business Analyst', l: 'I already work with requirements every day.', items: [
+      ['Review requirements and spot gaps early', 'I read each requirement and raise unclear points before development starts.', 'SnSoft'],
+      ['Turn requirements into clear checks', 'I write test plans and acceptance checks that show what "done" means.', 'SnSoft'],
+      ['Bridge business and tech', 'I talk with Product Owners and developers daily, so both sides understand each other.', 'SnSoft'],
+      ['Clear documentation', 'I maintain the team knowledge base, and wrote user guides and tutorial videos for clients.', 'SnSoft · Wincom'] ] },
+    po: { t: 'Product Owner', l: 'I care whether a feature really solves the user\'s problem.', items: [
+      ['I understand users', 'From IT support and customer service, I know what users struggle with.', 'Wincom · Mattel'],
+      ['I check features against business needs', 'In UAT I make sure each feature does what the business asked for.', 'SnSoft'],
+      ['I work closely with Product Owners', 'I see how backlog decisions are made and how priorities change.', 'SnSoft'],
+      ['I built a product end to end', 'My final year project went from idea to a working travel platform.', 'UTAR'] ] },
+    pm: { t: 'Project Manager', l: 'I keep work moving and releases on track.', items: [
+      ['Several projects at once', 'I handle QA across multiple projects at the same time.', 'SnSoft'],
+      ['Agile delivery', 'I work in sprints and handle Agile projects on my own, from planning to release.', 'SnSoft'],
+      ['Keep people aligned', 'I follow issues up with developers and the Product Owner until they are resolved.', 'SnSoft'],
+      ['Organized and fast', 'I use AI (Claude) and a shared knowledge base to save the team time.', 'SnSoft'] ] },
+    qa: { t: 'QA Engineer', l: 'This is what I do today.', items: [
+      ['Independent QA ownership', 'I handle QA for Agile projects on my own, from planning to release.', 'SnSoft'],
+      ['Four environments', 'I test across QAT, UAT, Pre-Production and Production.', 'SnSoft'],
+      ['AI-assisted testing', 'I use Claude to write test plans and test cases faster.', 'SnSoft'],
+      ['Promoted within a year', 'From Associate QA Engineer to QA Engineer in October 2026.', 'SnSoft'] ] }
+  };
+  const fts = [...document.querySelectorAll('.ft')];
+  const showFit = r => {
+    const d = FIT[r];
+    fts.forEach(b => { const on = b.dataset.r === r; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    $('#fitIco').innerHTML = ICON[r];
+    $('#fitTitle').textContent = 'Why I fit a ' + d.t + ' role';
+    $('#fitLine').textContent = d.l;
+    $('#fitList').innerHTML = d.items.map(([h, p, src]) => '<li><span class="ck">✓</span><div><b>' + h + '</b>' + p + '<br><em>' + src + '</em></div></li>').join('');
+  };
+  fts.forEach((b, i) => {
+    b.addEventListener('click', () => showFit(b.dataset.r));
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); const n = fts[(i + d + fts.length) % fts.length]; showFit(n.dataset.r); n.focus(); }
+    });
+  });
+  showFit('ba');
+
+  // ----- feature walkthrough: cartoon stage -----
+  const STEP = [
+    ['Step 1 · Request', 'A new feature request arrives', 'Before anything else, I read the requirement and ask: what problem does this solve, and for whom?', '<b>Mindset:</b> understand the business goal first, then the details.'],
+    ['Step 2 · Clarify', 'I find the gaps early', 'I list anything unclear or missing and clarify it with the Product Owner before development starts. Fixing a gap now is much cheaper than fixing a bug later.', '<b>Example question:</b> "What should happen if the user cancels halfway?"'],
+    ['Step 3 · Plan', 'I turn it into a clear plan', 'I write the test plan, test cases and acceptance checks, so everyone agrees on what "done" looks like.', '<b>Tool:</b> I use AI (Claude) to draft plans faster, then review them myself.'],
+    ['Step 4 · Validate', 'I check it in every environment', 'The feature is tested in QAT, UAT, Pre-Production and Production. Any issue is logged clearly and followed up with developers until it is fixed.', '<b>Environments:</b> QAT → UAT → Pre-Production → Production'],
+    ['Step 5 · Release', 'It ships, and the team learns', 'After sign-off, the feature is released. I update the team\'s GitHub and knowledge base so the next project goes even smoother.', '<b>Result:</b> a release the business can trust.']
+  ];
+  const actors = [...document.querySelectorAll('.actor')];
+  const stage = document.querySelector('.stage');
+  let cur = 0, touched = false;
+  const go = (i, user) => {
+    cur = Math.max(0, Math.min(STEP.length - 1, i));
+    actors.forEach((b, k) => { b.setAttribute('aria-selected', k === cur); b.classList.toggle('done', k < cur); b.tabIndex = k === cur ? 0 : -1; });
+    $('#scnBar').style.width = ((cur + 1) / STEP.length * 100) + '%';
+    $('#talkArrow').style.setProperty('--ax', ((cur + 0.5) / STEP.length * 100) + '%');
+    const [k, t, p, n] = STEP[cur];
+    $('#scnTxt').innerHTML = '<span class="scn-k">' + k + '</span><h3>' + t + '</h3><p>' + p + '</p><div class="scn-note">' + n + '</div>';
+    $('#scnPrev').disabled = cur === 0;
+    $('#scnNext').textContent = cur === STEP.length - 1 ? 'Start again' : 'Next step';
+    if (user) {
+      if (!touched) { touched = true; $('#tapHint').classList.add('gone'); }
+      if (stage.scrollWidth > stage.clientWidth) { const a = actors[cur]; stage.scrollTo({ left: a.offsetLeft - (stage.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); }
+    }
+  };
+  actors.forEach((b, i) => {
+    b.addEventListener('click', () => go(i, true));
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); go((cur + d + STEP.length) % STEP.length, true); actors[cur].focus(); }
+    });
+  });
+  $('#scnPrev').addEventListener('click', () => go(cur - 1, true));
+  $('#scnNext').addEventListener('click', () => go(cur === STEP.length - 1 ? 0 : cur + 1, true));
+  go(0);
 
   // reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
 
-  // spotlight
-  if (!reduce) addEventListener('pointermove', e => { const s = $('#spot').style; s.setProperty('--x', e.clientX + 'px'); s.setProperty('--y', e.clientY + 'px'); });
+  // glow follows pointer on glass cards
+  document.querySelectorAll('.glass').forEach(g => g.addEventListener('pointermove', e => {
+    const r = g.getBoundingClientRect();
+    g.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    g.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
 
-  // toast
-  let tt;
-  const toast = msg => { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2600); };
-
-  // the bug
-  const bug = $('#bug');
-  let caught = 0;
-  const wander = () => { bug.style.left = (Math.random() * (innerWidth - 60)) + 'px'; bug.style.top = (80 + Math.random() * (innerHeight - 160)) + 'px'; };
-  if (!reduce) { setTimeout(wander, 2500); setInterval(wander, 9000); }
-  bug.addEventListener('click', () => {
-    caught++;
-    toast(caught === 1 ? 'Bug caught! Reported and closed. That\'s what I do.' : 'Caught ' + caught + ' bugs. You\'d make a good tester too.');
-    bug.style.transition = 'none'; bug.style.left = '-60px';
-    setTimeout(() => { bug.style.transition = ''; wander(); }, 4000);
+  // experience timeline
+  const nodes = [...document.querySelectorAll('.tline .node')];
+  const pick = n => {
+    nodes.forEach(t => {
+      const on = t === n;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  nodes.forEach((n, i) => {
+    n.addEventListener('click', () => pick(n));
+    n.addEventListener('keydown', e => {
+      const d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+      if (d) { e.preventDefault(); const m = nodes[(i + d + nodes.length) % nodes.length]; pick(m); m.focus(); }
+    });
   });
+  pick(nodes[nodes.length - 1]);
 
-  // copy email
+  // toast + copy email
+  let tt;
+  const toast = msg => { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2400); };
   $('#copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText('mkoh517@gmail.com'); toast('Email copied'); }
     catch (e) { toast('Copy didn\'t work. Email: mkoh517@gmail.com'); }
+  });
+
+  // the bug easter egg
+  const bug = $('#bug');
+  let caught = 0;
+  const wander = () => { bug.style.left = (Math.random() * (innerWidth - 60)) + 'px'; bug.style.top = (80 + Math.random() * (innerHeight - 160)) + 'px'; };
+  if (!reduce) { setTimeout(wander, 3000); setInterval(wander, 9000); }
+  bug.addEventListener('click', () => {
+    caught++;
+    toast(caught === 1 ? 'Bug caught! Quality matters, in testing and in business.' : 'Caught ' + caught + ' bugs. You\'d make a good tester too.');
+    bug.style.transition = 'none'; bug.style.left = '-60px';
+    setTimeout(() => { bug.style.transition = ''; wander(); }, 4000);
   });
 
   $('#yr').textContent = new Date().getFullYear();
